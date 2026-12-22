@@ -12,6 +12,9 @@ export interface Vehicle {
   price: number;
   status: VehicleStatus;
   vin: string;
+  plate?: string;
+  mileage?: number;
+  color?: string;
 }
 
 export enum DealStage {
@@ -48,19 +51,19 @@ export enum LeadCadence {
 export interface Deal {
   id: string;
   customerName: string;
+  customerPhone?: string;
   vehicleModel: string;
   value: number;
   stage: DealStage;
   salesperson: {
     name: string;
-    avatarUrl: string;
+    initials: string;
   };
   lastContact: string;
   nextActionDate: string | null;
   cadenceStatus: LeadCadence;
   activityHistory: Activity[];
 }
-
 
 export enum DocumentStatus {
   PENDING = 'Pendente',
@@ -82,6 +85,10 @@ export interface Document {
   uploadDate: string;
   type: DocumentType;
   status: DocumentStatus;
+  fileName?: string;
+  fileSize?: number;
+  fileDataUrl?: string;
+  notes?: string;
 }
 
 export enum ProxyStatus {
@@ -98,4 +105,35 @@ export interface Proxy {
   issueDate: string; // Data de Emissão
   expiryDate: string; // Data de Validade
   status: ProxyStatus;
+  notes?: string;
 }
+
+export enum MovementType {
+  ENTRY = 'Entrada',
+  EXIT = 'Saída',
+}
+
+export interface VehicleMovement {
+  id: string;
+  type: MovementType;
+  vehicleLabel: string;
+  plate: string;
+  date: string;
+  responsible: string;
+  reason: string;
+  mileage?: number;
+  notes?: string;
+}
+
+export type UserRole = 'admin' | 'manager' | 'salesperson';
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  roleLabel: string;
+  initials: string;
+}
+
+export type ViewType = 'stock' | 'sales-crm' | 'documents' | 'proxies' | 'vehicle-flow';

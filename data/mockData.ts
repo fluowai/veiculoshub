@@ -1,0 +1,145 @@
+import {
+  Vehicle,
+  VehicleStatus,
+  Deal,
+  DealStage,
+  LeadCadence,
+  ActivityType,
+  Document,
+  DocumentStatus,
+  DocumentType,
+  Proxy,
+  ProxyStatus,
+  VehicleMovement,
+  MovementType,
+} from '../types';
+
+export const initialVehicles: Vehicle[] = [
+  { id: '1', make: 'Toyota', model: 'Corolla', year: 2022, price: 145000, status: VehicleStatus.AVAILABLE, vin: '9BRB123456C123456', plate: 'ABC-1D23', mileage: 28000, color: 'Prata' },
+  { id: '2', make: 'Honda', model: 'Civic', year: 2023, price: 162000, status: VehicleStatus.AVAILABLE, vin: '9BHFB78901B789012', plate: 'DEF-4E56', mileage: 15000, color: 'Preto' },
+  { id: '3', make: 'Ford', model: 'Ranger', year: 2021, price: 210000, status: VehicleStatus.SOLD, vin: '9BFMA34567A345678', plate: 'GHI-7F89', mileage: 42000, color: 'Branco' },
+  { id: '4', make: 'Chevrolet', model: 'Onix', year: 2023, price: 89000, status: VehicleStatus.PREPARATION, vin: '9BGKS90123D901234', plate: 'JKL-0G12', mileage: 12000, color: 'Vermelho' },
+  { id: '5', make: 'Hyundai', model: 'Creta', year: 2022, price: 130000, status: VehicleStatus.AVAILABLE, vin: '9BPHE56789E567890', plate: 'MNO-3H45', mileage: 31000, color: 'Cinza' },
+  { id: '6', make: 'Volkswagen', model: 'T-Cross', year: 2023, price: 140000, status: VehicleStatus.SOLD, vin: '9BWTF12345F123456', plate: 'PQR-6I78', mileage: 19000, color: 'Azul' },
+  { id: '7', make: 'Jeep', model: 'Renegade', year: 2022, price: 135000, status: VehicleStatus.AVAILABLE, vin: '9BJRG78901G789012', plate: 'STU-9J01', mileage: 26500, color: 'Verde' },
+  { id: '8', make: 'Fiat', model: 'Toro', year: 2023, price: 175000, status: VehicleStatus.PREPARATION, vin: '9BDTH34567H345678', plate: 'VWX-2K34', mileage: 11000, color: 'Prata' },
+];
+
+export const initialDeals: Deal[] = [
+  {
+    id: 'd1',
+    customerName: 'Carlos Pereira',
+    customerPhone: '(11) 99123-4567',
+    vehicleModel: 'Toyota Corolla',
+    value: 145000,
+    stage: DealStage.PROPOSAL,
+    salesperson: { name: 'Ana Silva', initials: 'AS' },
+    lastContact: new Date(Date.now() - 2 * 86400000).toISOString(),
+    nextActionDate: new Date().toISOString(),
+    cadenceStatus: LeadCadence.DUE_TODAY,
+    activityHistory: [
+      { id: 'a1', type: ActivityType.CALL, date: new Date(Date.now() - 2 * 86400000).toISOString(), notes: 'Cliente interessado, agendou test-drive.', salesperson: 'Ana Silva' },
+      { id: 'a2', type: ActivityType.EMAIL, date: new Date(Date.now() - 4 * 86400000).toISOString(), notes: 'Enviada proposta inicial.', salesperson: 'Ana Silva' },
+    ],
+  },
+  {
+    id: 'd2',
+    customerName: 'Juliana Costa',
+    customerPhone: '(11) 98765-4321',
+    vehicleModel: 'Honda Civic',
+    value: 162000,
+    stage: DealStage.NEGOTIATION,
+    salesperson: { name: 'João Mendes', initials: 'JM' },
+    lastContact: new Date(Date.now() - 5 * 86400000).toISOString(),
+    nextActionDate: new Date(Date.now() - 1 * 86400000).toISOString(),
+    cadenceStatus: LeadCadence.OVERDUE,
+    activityHistory: [
+      { id: 'a3', type: ActivityType.MEETING, date: new Date(Date.now() - 5 * 86400000).toISOString(), notes: 'Reunião de negociação de valores e financiamento.', salesperson: 'João Mendes' },
+    ],
+  },
+  {
+    id: 'd5',
+    customerName: 'Ricardo Souza',
+    customerPhone: '(11) 97654-3210',
+    vehicleModel: 'Ford Ranger',
+    value: 210000,
+    stage: DealStage.SOLD,
+    salesperson: { name: 'Ana Silva', initials: 'AS' },
+    lastContact: new Date(Date.now() - 10 * 86400000).toISOString(),
+    nextActionDate: null,
+    cadenceStatus: LeadCadence.NONE,
+    activityHistory: [
+      { id: 'a4', type: ActivityType.NOTE, date: new Date(Date.now() - 10 * 86400000).toISOString(), notes: 'Venda concluída e contrato assinado.', salesperson: 'Ana Silva' },
+    ],
+  },
+  {
+    id: 'd4',
+    customerName: 'Beatriz Lima',
+    customerPhone: '(11) 96543-2109',
+    vehicleModel: 'Jeep Renegade',
+    value: 135000,
+    stage: DealStage.CONTACTED,
+    salesperson: { name: 'João Mendes', initials: 'JM' },
+    lastContact: new Date(Date.now() - 1 * 86400000).toISOString(),
+    nextActionDate: new Date(Date.now() + 2 * 86400000).toISOString(),
+    cadenceStatus: LeadCadence.UPCOMING,
+    activityHistory: [
+      { id: 'a5', type: ActivityType.CALL, date: new Date(Date.now() - 1 * 86400000).toISOString(), notes: 'Primeiro contato, cliente demonstrou interesse.', salesperson: 'João Mendes' },
+    ],
+  },
+  {
+    id: 'd3',
+    customerName: 'Fernando Alves',
+    customerPhone: '(11) 95432-1098',
+    vehicleModel: 'Hyundai Creta',
+    value: 130000,
+    stage: DealStage.NEW_LEAD,
+    salesperson: { name: 'Ana Silva', initials: 'AS' },
+    lastContact: '',
+    nextActionDate: new Date().toISOString(),
+    cadenceStatus: LeadCadence.DUE_TODAY,
+    activityHistory: [],
+  },
+];
+
+export const initialDocuments: Document[] = [
+  { id: 'doc1', name: 'Contrato Compra e Venda - Corolla', owner: 'Carlos Pereira', uploadDate: '2026-10-26', type: DocumentType.CONTRACT, status: DocumentStatus.APPROVED, notes: 'Assinado digitalmente pelas partes.' },
+  { id: 'doc2', name: 'RG Frente e Verso', owner: 'Juliana Costa', uploadDate: '2026-10-25', type: DocumentType.ID, status: DocumentStatus.PENDING, notes: 'Aguardando conferência.' },
+  { id: 'doc3', name: 'DUT - Ford Ranger', owner: 'Ricardo Souza', uploadDate: '2026-10-24', type: DocumentType.VEHICLE_DOCUMENT, status: DocumentStatus.APPROVED, notes: 'Transferência concluída.' },
+  { id: 'doc4', name: 'Comprovante de Endereço', owner: 'Beatriz Lima', uploadDate: '2026-10-23', type: DocumentType.PROOF_OF_RESIDENCE, status: DocumentStatus.REJECTED, notes: 'Documento com data superior a 90 dias.' },
+  { id: 'doc5', name: 'CNH', owner: 'Lucas Martins', uploadDate: '2026-10-22', type: DocumentType.ID, status: DocumentStatus.PENDING },
+  { id: 'doc6', name: 'Apólice de Seguro', owner: 'Márcia Oliveira', uploadDate: '2026-10-21', type: DocumentType.CONTRACT, status: DocumentStatus.APPROVED },
+];
+
+export const initialProxies: Proxy[] = [
+  { id: 'p1', grantor: 'Ana Beatriz Costa', grantee: 'Concessionária Auto+', linkedVehicle: 'Toyota Corolla | ABC-1D23', issueDate: '2026-08-15', expiryDate: '2027-08-15', status: ProxyStatus.ACTIVE, notes: 'Poderes para transferência e licenciamento.' },
+  { id: 'p2', grantor: 'Carlos Eduardo Lima', grantee: 'Concessionária Auto+', linkedVehicle: 'Honda Civic | DEF-4E56', issueDate: '2024-05-20', expiryDate: '2025-05-20', status: ProxyStatus.EXPIRED },
+  { id: 'p3', grantor: 'Daniela Ferreira Alves', grantee: 'Concessionária Auto+', linkedVehicle: 'Ford Ranger | GHI-7F89', issueDate: '2026-01-10', expiryDate: '2027-01-10', status: ProxyStatus.ACTIVE },
+  { id: 'p4', grantor: 'Eduardo Martins Souza', grantee: 'Concessionária Auto+', linkedVehicle: 'Hyundai Creta | MNO-3H45', issueDate: '2026-11-01', expiryDate: '2026-11-10', status: ProxyStatus.REVOKED, notes: 'Revogada a pedido do outorgante.' },
+  { id: 'p5', grantor: 'Fernanda Gomes Ribeiro', grantee: 'Concessionária Auto+', linkedVehicle: 'Jeep Renegade | STU-9J01', issueDate: '2026-09-30', expiryDate: '2027-09-30', status: ProxyStatus.ACTIVE },
+];
+
+export const initialMovements: VehicleMovement[] = [
+  {
+    id: 'm1',
+    type: MovementType.ENTRY,
+    vehicleLabel: 'Chevrolet Onix 2023',
+    plate: 'JKL-0G12',
+    date: '2026-12-20T09:30',
+    responsible: 'Ana Silva',
+    reason: 'Recebimento de fornecedor / revisão de entrada',
+    mileage: 12000,
+    notes: 'Sem avarias visíveis; encaminhado para higienização.',
+  },
+  {
+    id: 'm2',
+    type: MovementType.EXIT,
+    vehicleLabel: 'Ford Ranger 2021',
+    plate: 'GHI-7F89',
+    date: '2026-12-21T15:10',
+    responsible: 'João Mendes',
+    reason: 'Entrega ao comprador',
+    mileage: 42015,
+    notes: 'Checklist de entrega assinado por Ricardo Souza.',
+  },
+];
